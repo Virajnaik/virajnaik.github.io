@@ -177,12 +177,20 @@
   .card p{margin:0;font-size:.92rem;line-height:1.55;color:#c2c8d0}
   .card .tags{margin-top:.15rem}
   .card .tags li{font-size:.75rem;padding:.2rem .48rem}
-  .card .go{
-    margin-top:auto;padding-top:.55rem;
-    font-family:var(--mono);font-size:.76rem;letter-spacing:.04em;color:var(--text);
-  }
+  .card .go{font-family:var(--mono);font-size:.76rem;letter-spacing:.04em;color:var(--text)}
   .card .go span{color:var(--accent);transition:transform .2s ease;display:inline-block}
   .card:hover .go span{transform:translateX(3px)}
+  .card .go.sub{color:var(--muted)}
+  .clinks{display:flex;flex-wrap:wrap;gap:1.15rem;margin-top:auto;padding-top:.7rem}
+  .card.featured{grid-column:1 / -1;border-color:rgba(255,122,69,.30);
+    background:linear-gradient(180deg, rgba(255,122,69,.075), rgba(255,255,255,.012))}
+  .card.featured h3{font-size:1.3rem}
+  .card.featured p{max-width:58ch}
+  .card .live{
+    display:inline-block;margin-left:.45rem;padding:.06rem .45rem;border-radius:999px;
+    border:1px solid rgba(255,122,69,.4);color:var(--accent);
+    font-size:.62rem;letter-spacing:.1em;vertical-align:middle;
+  }
   .card .note{margin-top:auto;padding-top:.55rem;font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.03em}
 
   /* ---------- contact ---------- */
@@ -310,15 +318,27 @@
       <div class="grid reveal">
         <p class="label" id="work-h">Projects</p>
         <div class="cards">
-          <article class="card">
-            <div class="num">01</div>
-            <h3>AI Chatbot</h3>
-            <p>A chat app in Python. Flask serves the page and handles each message, and Google's Gemini API writes the reply. The conversation is kept on the server and rendered back into the page with every turn.</p>
-            <ul class="tags"><li>Python</li><li>Flask</li><li>Gemini API</li></ul>
-            <a class="go" href="https://github.com/Virajnaik" target="_blank" rel="noopener">More on GitHub <span aria-hidden="true">→</span></a>
+          <article class="card featured">
+            <div class="num">01<span class="live">Live</span></div>
+            <h3>Ember &amp; Oak</h3>
+            <p>A restaurant site built end to end. A menu you can filter by course, search, or narrow to veg only, with a cart that survives a refresh, a subtotal with 5% GST and a checkout that checks the phone number. A table-booking form with time slots, a gallery with a lightbox, reviews and an FAQ. React and Vite on hand-written CSS, with no UI library. It all runs in the browser: orders and bookings are not sent to a server.</p>
+            <ul class="tags"><li>React</li><li>Vite</li><li>CSS</li><li>GitHub Actions</li></ul>
+            <div class="clinks">
+              <a class="go" href="https://virajnaik.github.io/Ember-oak/" target="_blank" rel="noopener">Open the live site <span aria-hidden="true">→</span></a>
+              <a class="go sub" href="https://github.com/Virajnaik/Ember-oak" target="_blank" rel="noopener">Code <span aria-hidden="true">→</span></a>
+            </div>
           </article>
           <article class="card">
             <div class="num">02</div>
+            <h3>AI Chatbot</h3>
+            <p>A chat app in Python. Flask serves the page and handles each message, and Google's Gemini API writes the reply. The conversation is kept on the server and rendered back into the page with every turn.</p>
+            <ul class="tags"><li>Python</li><li>Flask</li><li>Gemini API</li></ul>
+            <div class="clinks">
+              <a class="go" href="https://github.com/Virajnaik" target="_blank" rel="noopener">More on GitHub <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="num">03</div>
             <h3>Cricket Statistics Website</h3>
             <p>A static site for cricket statistics, written by hand in HTML and CSS. Player and match pages laid out with Flexbox and Grid. No framework and no build step.</p>
             <ul class="tags"><li>HTML</li><li>CSS</li></ul>
