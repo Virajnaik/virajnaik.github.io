@@ -157,8 +157,12 @@
   .job:last-of-type{border-bottom:0;padding-bottom:0;margin-bottom:0}
   .job h3{margin:0;font-size:1.06rem;font-weight:600;letter-spacing:-.01em}
   .job .meta{font-family:var(--mono);font-size:.75rem;letter-spacing:.04em;color:var(--muted)}
+  .job .meta a{color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(255,255,255,.28)}
+  .job .meta a:hover{color:#fff;text-decoration-color:rgba(255,255,255,.6)}
   .job ul{margin:.55rem 0 0;padding-left:1.05rem;color:#c6ccd4}
   .job li{margin:.3rem 0}
+  .job li a{color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(255,255,255,.28)}
+  .job li a:hover{color:#fff;text-decoration-color:rgba(255,255,255,.6)}
   .job li::marker{color:rgba(255,255,255,.28)}
 
   /* ---------- projects ---------- */
@@ -294,8 +298,15 @@
         <p class="label" id="exp-h">Experience</p>
         <div>
           <div class="job">
+            <h3>Freelance Developer</h3>
+            <div class="meta"><a href="https://sortmypf.in" target="_blank" rel="noopener">Sort My PF</a> · 2026</div>
+            <ul>
+              <li>Freelance web work on <a href="https://sortmypf.in" target="_blank" rel="noopener">sortmypf.in</a>, a live site that walks people through EPFO problems: a PF claim stuck in processing, a UAN error, or money not received after settlement, with a free review before they commit.</li>
+            </ul>
+          </div>
+          <div class="job">
             <h3>Associate Software Developer</h3>
-            <div class="meta">RentGrids · Mar 2026 – Nov 2026</div>
+            <div class="meta"><a href="https://rentgrids.com" target="_blank" rel="noopener">RentGrids</a> · Mar 2026 – Nov 2026</div>
             <ul>
               <li>Built most of the platform's interface in React, across the landlord and tenant sides.</li>
               <li>Wrote and integrated the REST APIs behind it in Node and Express.</li>
