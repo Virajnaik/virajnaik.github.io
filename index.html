@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viraj Naik — Frontend / Full Stack Developer</title>
+<meta name="description" content="Viraj Naik is a frontend and full-stack developer in Mumbai. React, Node, Express, MongoDB and MySQL. Open to junior roles.">
+<meta name="theme-color" content="#0b0c0e">
+<meta property="og:title" content="Viraj Naik — Frontend / Full Stack Developer">
+<meta property="og:description" content="React, Node, Express, MongoDB and MySQL. Mumbai. Open to junior frontend and full-stack roles.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0c0e'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='52' fill='%23f2f3f5' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b0c0e;
+    --surface:#101216;
+    --line:rgba(255,255,255,.09);
+    --line-soft:rgba(255,255,255,.055);
+    --text:#f2f3f5;
+    --muted:#9198a3;
+    --accent:#ff7a45;
+    --serif:ui-serif, "New York", Georgia, "Times New Roman", serif;
+    --sans:system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono:ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --pad:clamp(1.25rem, 5vw, 2rem);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:
+      radial-gradient(60rem 40rem at 85% -10%, rgba(255,122,69,.10), transparent 60%),
+      radial-gradient(40rem 30rem at -10% 20%, rgba(120,160,255,.06), transparent 60%);
+    z-index:0;
+  }
+  .wrap{position:relative;z-index:1;max-width:60rem;margin:0 auto;padding:0 var(--pad)}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  ::selection{background:rgba(255,122,69,.28)}
+
+  /* ---------- top bar ---------- */
+  .top{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:1.15rem 0 1.15rem;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .mark{
+    font-family:var(--mono);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);
+  }
+  .mark b{color:var(--text);font-weight:500}
+  .top nav{display:flex;gap:1.15rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.06em}
+  .top nav a{color:var(--muted);transition:color .18s ease}
+  .top nav a:hover{color:var(--text)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(3rem,10vw,6.5rem) 0 clamp(2.5rem,7vw,4.5rem);display:grid;grid-template-columns:1fr}
+  @media(min-width:880px){
+    .hero{grid-template-columns:1.05fr .95fr;column-gap:3.5rem;align-items:end}
+    .hero .pill{grid-column:1 / -1;justify-self:start;margin-bottom:2rem}
+    .hero h1{margin:0}
+    .hero-side{padding-bottom:.5rem}
+  }
+  .pill{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;
+    color:#cfd4dc;background:rgba(255,255,255,.04);
+    border:1px solid var(--line);border-radius:999px;
+    padding:.38rem .75rem .38rem .6rem;
+  }
+  .dot{width:.42rem;height:.42rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(255,122,69,.16)}
+  h1{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(2.9rem,11.5vw,5.6rem);
+    line-height:.98;
+    letter-spacing:-.025em;
+    margin:1.5rem 0 0;
+  }
+  .role{
+    font-family:var(--mono);
+    font-size:clamp(.8rem,2.6vw,.95rem);
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:1.1rem 0 0;
+  }
+  .role span{color:var(--accent)}
+  .intro{
+    font-size:clamp(1.06rem,3.4vw,1.28rem);
+    line-height:1.55;
+    color:#d6dae0;
+    max-width:34rem;
+    margin:1.5rem 0 0;
+  }
+  .intro strong{color:var(--text);font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;
+    padding:.72rem 1.15rem;border-radius:999px;
+    font-size:.92rem;font-weight:500;
+    border:1px solid var(--line);
+    transition:transform .18s ease, background .18s ease, border-color .18s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--text);color:#0b0c0e;border-color:var(--text)}
+  .btn-primary:hover{background:#fff}
+  .btn-ghost{color:#dfe3e9}
+  .btn-ghost:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2)}
+
+  /* ---------- sections ---------- */
+  section{border-top:1px solid var(--line-soft);padding:clamp(2.4rem,7vw,4rem) 0}
+  .grid{display:grid;gap:1.5rem}
+  @media(min-width:760px){
+    .grid{grid-template-columns:11rem 1fr;gap:3rem}
+  }
+  .label{
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);margin:0;
+  }
+  .label::before{content:"— ";color:rgba(255,255,255,.22)}
+  .body p{margin:0 0 1rem;color:#cdd2d9}
+  .body p:last-child{margin-bottom:0}
+  .body p strong{color:var(--text);font-weight:600}
+
+  /* ---------- skills ---------- */
+  .skills{display:grid;gap:1.35rem;margin:0}
+  @media(min-width:560px){.skills{grid-template-columns:1fr 1fr}}
+  .skillgroup h3{
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);font-weight:400;margin:0 0 .6rem;
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+  .tags li{
+    font-size:.86rem;color:#e3e7ec;
+    padding:.3rem .6rem;border-radius:7px;
+    background:rgba(255,255,255,.045);
+    border:1px solid var(--line-soft);
+  }
+
+  /* ---------- experience ---------- */
+  .job{display:grid;gap:.35rem;padding:0 0 1.6rem;margin:0 0 1.6rem;border-bottom:1px solid var(--line-soft)}
+  .job:last-of-type{border-bottom:0;padding-bottom:0;margin-bottom:0}
+  .job h3{margin:0;font-size:1.06rem;font-weight:600;letter-spacing:-.01em}
+  .job .meta{font-family:var(--mono);font-size:.75rem;letter-spacing:.04em;color:var(--muted)}
+  .job ul{margin:.55rem 0 0;padding-left:1.05rem;color:#c6ccd4}
+  .job li{margin:.3rem 0}
+  .job li::marker{color:rgba(255,255,255,.28)}
+
+  /* ---------- projects ---------- */
+  .cards{display:grid;gap:.9rem}
+  @media(min-width:700px){.cards{grid-template-columns:1fr 1fr}}
+  .card{
+    display:flex;flex-direction:column;gap:.55rem;
+    padding:1.15rem 1.15rem 1.1rem;
+    background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+    border:1px solid var(--line);border-radius:14px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .card:hover{border-color:rgba(255,255,255,.2);transform:translateY(-2px)}
+  .card .num{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--muted)}
+  .card h3{margin:0;font-size:1.02rem;font-weight:600;letter-spacing:-.01em}
+  .card p{margin:0;font-size:.92rem;line-height:1.55;color:#c2c8d0}
+  .card .tags{margin-top:.15rem}
+  .card .tags li{font-size:.75rem;padding:.2rem .48rem}
+  .card .go{
+    margin-top:auto;padding-top:.55rem;
+    font-family:var(--mono);font-size:.76rem;letter-spacing:.04em;color:var(--text);
+  }
+  .card .go span{color:var(--accent);transition:transform .2s ease;display:inline-block}
+  .card:hover .go span{transform:translateX(3px)}
+  .card .note{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.03em}
+
+  /* ---------- contact ---------- */
+  .contact{padding-bottom:clamp(2.5rem,7vw,4.5rem)}
+  .mail{
+    display:inline-block;
+    font-family:var(--serif);
+    font-size:clamp(1.55rem,7vw,2.9rem);
+    line-height:1.15;letter-spacing:-.02em;
+    margin:.4rem 0 0;
+    border-bottom:1px solid rgba(255,122,69,.4);
+    padding-bottom:.12em;
+    transition:border-color .2s ease, color .2s ease;
+    word-break:break-word;
+  }
+  .mail:hover{color:#fff;border-color:var(--accent)}
+  .links{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:1.6rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.04em}
+  .links a{color:var(--muted);transition:color .18s ease}
+  .links a:hover{color:var(--text)}
+
+  footer{border-top:1px solid var(--line-soft);padding:1.5rem 0 2.5rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;color:#6f757e}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .btn:hover,.card:hover{transform:none}
+  }
+  @media print{
+    body{background:#fff;color:#111}
+    body::before{display:none}
+    .reveal{opacity:1;transform:none}
+    a{color:#111}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="mark"><b>Viraj Naik</b></div>
+    <nav aria-label="Contact">
+      <a href="mailto:virajnaik581@gmail.com">Email</a>
+      <a href="https://github.com/Virajnaik" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/viraj-naik-423503313" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <span class="pill"><span class="dot" aria-hidden="true"></span>Open to junior roles</span>
+      <h1>Viraj<br>Naik</h1>
+      <div class="hero-side">
+        <p class="role">Frontend / Full&nbsp;Stack Developer <span>·</span> Mumbai</p>
+        <p class="intro">I build interfaces in <strong>React</strong> and the <strong>Node and Express</strong> APIs behind them. I spent a year doing that on a live rental platform, and I'm looking for my next team.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:virajnaik581@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://github.com/Virajnaik" target="_blank" rel="noopener">See the code</a>
+        </div>
+      </div>
+    </div>
+
+    <section aria-labelledby="about-h">
+      <div class="grid reveal">
+        <p class="label" id="about-h">About</p>
+        <div class="body">
+          <p>I'm a developer in Mumbai. I finished my B.Sc. in IT this year and I'm partway through an MCA, studying alongside work.</p>
+          <p>For about a year I worked at <strong>RentGrids</strong>, a rental platform where landlords list properties and tenants find them. I built most of the product's interface in React, wrote and connected the REST APIs in Node and Express, worked in MongoDB and MySQL, and chased down the bugs that showed up in production.</p>
+          <p>I left in November 2026. Right now I'm looking for a junior frontend or full-stack role where the work is real and there's someone better than me to learn from.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="skills-h">
+      <div class="grid reveal">
+        <p class="label" id="skills-h">Skills</p>
+        <div class="skills">
+          <div class="skillgroup">
+            <h3>Frontend</h3>
+            <ul class="tags"><li>React</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+          </div>
+          <div class="skillgroup">
+            <h3>Backend</h3>
+            <ul class="tags"><li>Node.js</li><li>Express</li><li>REST APIs</li></ul>
+          </div>
+          <div class="skillgroup">
+            <h3>Data</h3>
+            <ul class="tags"><li>MongoDB</li><li>MySQL</li></ul>
+          </div>
+          <div class="skillgroup">
+            <h3>Tools</h3>
+            <ul class="tags"><li>Git</li><li>GitHub</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="exp-h">
+      <div class="grid reveal">
+        <p class="label" id="exp-h">Experience</p>
+        <div>
+          <div class="job">
+            <h3>Associate Software Developer</h3>
+            <div class="meta">RentGrids · Mar 2026 – Nov 2026</div>
+            <ul>
+              <li>Built most of the platform's interface in React, across the landlord and tenant sides.</li>
+              <li>Wrote and integrated the REST APIs behind it in Node and Express.</li>
+              <li>Worked in MongoDB and MySQL on the data behind listings and accounts.</li>
+              <li>Fixed production bugs and tested features before release.</li>
+            </ul>
+          </div>
+          <div class="job">
+            <h3>Full Stack Developer Intern</h3>
+            <div class="meta">RentGrids · Nov 2025 – Feb 2026</div>
+            <ul>
+              <li>Started on the front end in React, HTML and CSS, then moved onto API work in Node and Express.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="work-h">
+      <div class="grid reveal">
+        <p class="label" id="work-h">Projects</p>
+        <div class="cards">
+          <article class="card">
+            <div class="num">01</div>
+            <h3>AI Chatbot</h3>
+            <p>A chat app in Python. Flask serves the page and handles each message, and Google's Gemini API writes the reply. The conversation is kept on the server and rendered back into the page with every turn.</p>
+            <ul class="tags"><li>Python</li><li>Flask</li><li>Gemini API</li></ul>
+            <a class="go" href="https://github.com/Virajnaik/Ai" target="_blank" rel="noopener">Read the code <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card">
+            <div class="num">02</div>
+            <h3>Cricket Statistics Website</h3>
+            <p>A static site for cricket statistics, written by hand in HTML and CSS. Player and match pages laid out with Flexbox and Grid. No framework and no build step.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li></ul>
+            <span class="note">Code not public yet</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" aria-labelledby="contact-h">
+      <div class="grid reveal">
+        <p class="label" id="contact-h">Contact</p>
+        <div>
+          <p style="margin:0 0 .2rem;color:#cdd2d9">Open to junior frontend and full-stack roles in Mumbai, or remote. Available to start immediately.</p>
+          <a class="mail" href="mailto:virajnaik581@gmail.com">virajnaik581@gmail.com</a>
+          <div class="links">
+            <a href="https://github.com/Virajnaik" target="_blank" rel="noopener">github.com/Virajnaik</a>
+            <a href="https://www.linkedin.com/in/viraj-naik-423503313" target="_blank" rel="noopener">linkedin.com/in/viraj-naik</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Viraj Naik · Mumbai</span>
+    <span>Hand-written HTML &amp; CSS</span>
+  </footer>
+
+</div>
+<script>
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      els.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    els.forEach(function(el){ io.observe(el); });
+  })();
+</script>
+</body>
+</html>
